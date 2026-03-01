@@ -1,20 +1,22 @@
+//le controleur pour gerer l'inscription des utilisateurs
 <?php
 session_start();
 require '../../database/user_db.php';
 
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST') { //verifie que l'utlisatuer a soumis le formulaire
     // Récupérer les données du formulaire
     $username = $_POST['username'];
     $firstname = $_POST['firstname'];
     $email = $_POST['email'];
     $password = $_POST['password'];
 
+    //verifie que tous les champs sont remplis
     if (!empty($username) && !empty($firstname) && !empty($email) && !empty($password)) {
-        // Vérifier si l'utilisateur existe déjà
-        if (!getUserByEmail($email)) {
-            registerUser($username, $firstname, $email, $password);
-            header('Location: /views/auth/login.php');
+        // Vérifier si l'email existe déjà
+        if (!getUserByEmail($email)) { 
+            registerUser($username, $firstname, $email, $password);//insere l'utilisateur dans la base 
+            header('Location: /views/auth/login.php');//apres inscription reussi l'utilisateur se connece ensuite
             exit();
         } else {
             $_SESSION['error'] = "Un utilisateur avec cet email existe déjà.";
